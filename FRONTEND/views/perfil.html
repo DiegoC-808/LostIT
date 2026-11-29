@@ -130,9 +130,10 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="editAvatar" class="form-label">Foto de perfil (enlace, opcional)</label>
-                            <input type="url" class="form-control" id="editAvatar"
-                                   name="avatar" placeholder="https://...">
+                            <label for="editAvatar" class="form-label">Foto de perfil (opcional, máximo 2MB)</label>
+                            <input type="file" class="form-control" id="editAvatar" accept="image/*">
+                            <img id="editAvatarPreview" style="display: none; object-fit: cover;"
+                                 alt="Foto de perfil" class="rounded-circle mt-2" width="70" height="70">
                         </div>
 
                         <div id="profileError" class="alert alert-danger d-none"></div>

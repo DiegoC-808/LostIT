@@ -205,15 +205,12 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="publicationImage1" class="form-label">
-                                Fotografías (opcional, hasta 3 enlaces)
+                            <label for="publicationImages" class="form-label">
+                                Fotografías (opcional, hasta 3 de máximo 2MB)
                             </label>
-                            <input type="url" class="form-control mb-2" id="publicationImage1"
-                                   placeholder="https://... foto 1">
-                            <input type="url" class="form-control mb-2" id="publicationImage2"
-                                   placeholder="https://... foto 2">
-                            <input type="url" class="form-control" id="publicationImage3"
-                                   placeholder="https://... foto 3">
+                            <input type="file" class="form-control" id="publicationImages"
+                                   accept="image/*" multiple>
+                            <div id="publicationImagesPreview" class="d-flex gap-2 mt-2"></div>
                         </div>
 
                         <div id="publicationError" class="alert alert-danger d-none"></div>
