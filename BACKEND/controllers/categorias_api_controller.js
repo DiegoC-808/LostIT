@@ -100,7 +100,7 @@ exports.deleteCategoria = async (req, res) => {
             res.status(404).send('No existe la categoría');
             return;
         }
-        let used_in = await Publication.find({ category: req.params.id });
+        let used_in = await Publication.find({ category: req.params.id }, { images: 0 });
         if (used_in.length > 0) {
             res.status(400).send('No se puede eliminar: la usan ' + used_in.length + ' publicaciones. Mejor desactívala');
             return;

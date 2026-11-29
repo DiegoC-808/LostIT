@@ -8,8 +8,9 @@ const usersController = require('./users_api_controller');
 
 exports.getDashboard = async (req, res) => {
     try {
-        let users = await User.find();
-        let publications = await Publication.find();
+        // Sin las fotos: aquí solo se cuentan
+        let users = await User.find({}, { avatar: 0 });
+        let publications = await Publication.find({}, { images: 0 });
         let requests = await Request.find();
         let reports = await Report.find({ status: 'abierto' });
         let categories = await Category.find();

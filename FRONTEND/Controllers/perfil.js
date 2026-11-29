@@ -1,4 +1,6 @@
 let delete_account_modal;
+let selected_avatar,
+    profile_avatar;
 
 // Pinta los datos del usuario en la vista del perfil
 function showProfile(user){
@@ -17,6 +19,7 @@ function showProfile(user){
         document.getElementById('profileRole').innerText = 'Usuario';
     }
 
+    profile_avatar = user.avatar;
     if (user.avatar) {
         avatar.src = user.avatar;
         avatar.style.display = 'block';
@@ -35,7 +38,7 @@ function loadProfile(){
     .then(response => readResponse(response))
     .then(result => {
         if (result == undefined) return;
-        sessionStorage.setItem('user', JSON.stringify(result));
+        saveUser(result);
         showProfile(result);
     })
     .catch(err => {
@@ -49,13 +52,57 @@ function showEditSection(){
     document.getElementById('editName').value = user.name;
     document.getElementById('editEmail').value = user.email;
     document.getElementById('editAvatar').value = '';
-    if (user.avatar) {
-        document.getElementById('editAvatar').value = user.avatar;
-    }
+    selected_avatar = undefined;
+    showAvatarPreview(profile_avatar);
     hideMessage(document.getElementById('profileError'));
 
     document.getElementById('profileViewSection').hidden = true;
     document.getElementById('editProfileSection').hidden = false;
+}
+
+function showAvatarPreview(avatar){
+    let preview = document.getElementById('editAvatarPreview');
+
+    if (avatar) {
+        preview.src = avatar;
+        preview.style.display = 'block';
+    }
+    else {
+        preview.style.display = 'none';
+    }
+}
+
+// La foto se lee con FileReader y se manda como texto base64, igual que las fotos de las publicaciones
+function readAvatar(){
+    let input = document.getElementById('editAvatar');
+    let file = input.files[0];
+    let error_box = document.getElementById('profileError');
+
+    hideMessage(error_box);
+    selected_avatar = undefined;
+    if (file == undefined) {
+        showAvatarPreview(profile_avatar);
+        return;
+    }
+    if (!file.type.includes('image/')) {
+        showMessage(error_box, 'Solo se pueden subir imágenes');
+        input.value = '';
+        showAvatarPreview(profile_avatar);
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        showMessage(error_box, 'La foto puede pesar máximo 2MB');
+        input.value = '';
+        showAvatarPreview(profile_avatar);
+        return;
+    }
+
+    let reader = new FileReader();
+    reader.onload = function(){
+        selected_avatar = reader.result;
+        showAvatarPreview(selected_avatar);
+    };
+    reader.readAsDataURL(file);
 }
 
 function showViewSection(){
@@ -68,18 +115,24 @@ function updateProfile(){
     let user = getUser();
     let data = new FormData(event.target);
     let error_box = document.getElementById('profileError');
+    let user_data = Object.fromEntries(data.entries());
+
+    // La foto solo se manda si eligieron una nueva
+    if (selected_avatar != undefined) {
+        user_data.avatar = selected_avatar;
+    }
 
     hideMessage(error_box);
 
     callServer('/api/users/' + user.id, {
         method: 'PUT',
         headers: authHeaders(),
-        body: JSON.stringify(Object.fromEntries(data.entries()))
+        body: JSON.stringify(user_data)
     })
     .then(response => readResponse(response, error_box))
     .then(result => {
         if (result == undefined) return;
-        sessionStorage.setItem('user', JSON.stringify(result));
+        saveUser(result);
         showProfile(result);
         document.getElementById('userNameNav').innerText = 'Hola, ' + result.name;
         showViewSection();
@@ -122,6 +175,7 @@ if (sessionStorage.token) {
     document.getElementById('editProfileButton').addEventListener('click', showEditSection);
     document.getElementById('cancelEdit').addEventListener('click', showViewSection);
     document.getElementById('editProfileForm').addEventListener('submit', updateProfile);
+    document.getElementById('editAvatar').addEventListener('change', readAvatar);
     document.getElementById('deleteAccountForm').addEventListener('submit', deleteAccount);
 
     showProfile(getUser());

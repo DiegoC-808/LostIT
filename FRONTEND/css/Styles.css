@@ -80,6 +80,20 @@ a:hover {
     color: var(--primary);
 }
 
+/* En la barra azul (bg-primary) el nombre y los enlaces van en blanco para que se lean */
+.navbar.bg-primary .navbar-brand {
+    color: #FFFFFF !important;
+}
+
+.navbar.bg-primary .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.navbar.bg-primary .nav-link:hover,
+.navbar.bg-primary .nav-link.active {
+    color: #FFFFFF;
+}
+
 /* 4. Botones */
 
 .btn {

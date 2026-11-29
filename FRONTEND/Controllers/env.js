@@ -13,9 +13,20 @@ function authHeaders(){
     };
 }
 
+// La foto de perfil no se guarda en la sesión del navegador porque puede pesar mucho
+function saveUser(user){
+    sessionStorage.setItem('user', JSON.stringify({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        created_at: user.created_at
+    }));
+}
+
 function saveSession(data){
     sessionStorage.setItem('token', data.token);
-    sessionStorage.setItem('user', JSON.stringify(data.user));
+    saveUser(data.user);
     goHome();
 }
 

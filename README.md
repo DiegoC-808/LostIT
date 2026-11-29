@@ -27,11 +27,11 @@ Todas las rutas empiezan con `/api`. Menos el login y el registro, todas piden e
 | POST | /register | Crea una cuenta, regresa el token y el usuario | Todos |
 | GET | /users?search=&page=&limit= | Lista de usuarios | Admin |
 | GET | /users/:id | Perfil | El mismo usuario o admin |
-| PUT | /users/:id | Edita nombre, correo, foto o contraseña | El mismo usuario o admin |
+| PUT | /users/:id | Edita nombre, correo, foto (archivo en base64) o contraseña | El mismo usuario o admin |
 | DELETE | /users/:id | Borra la cuenta (pide la contraseña en el body) y sus publicaciones | El mismo usuario o admin |
 | GET | /publicaciones?search=&type=&category=&location=&sort=&mine=&page=&limit= | Busca publicaciones con filtros, orden y paginado (la busqueda no distingue mayusculas) | Usuarios |
 | GET | /publicaciones/:id | Detalle de una publicacion | Usuarios |
-| POST | /publicaciones | Publica un objeto perdido o encontrado (maximo 3 imagenes) | Usuarios |
+| POST | /publicaciones | Publica un objeto perdido o encontrado (maximo 3 fotos, se suben como archivo y se guardan en base64) | Usuarios |
 | PUT | /publicaciones/:id | Edita o marca como resuelta | El dueño (el admin solo cambia el estado para ocultar) |
 | DELETE | /publicaciones/:id | Borra la publicacion y sus solicitudes | El dueño o admin |
 | GET | /requests?box=sent\|received&status= | Solicitudes enviadas o recibidas | Usuarios |
@@ -41,7 +41,8 @@ Todas las rutas empiezan con `/api`. Menos el login y el registro, todas piden e
 | GET | /categorias | Lista de categorias | Usuarios |
 | POST, PUT, DELETE | /categorias/:id | Administra categorias (no se borra una que se usa) | Admin |
 | POST | /reportes | Reporta una publicacion | Usuarios |
-| GET, PUT, DELETE | /reportes/:id | Revisa los reportes | Admin |
+| GET | /reportes | Lista de reportes | Admin |
+| PUT, DELETE | /reportes/:id | Marca como revisado o borra un reporte | Admin |
 | GET | /admin/dashboard | Totales para el panel | Admin |
 | POST, PUT, DELETE | /admin/create-user, /admin/update-user/:id, /admin/delete-user/:id | Administra usuarios | Admin |
 

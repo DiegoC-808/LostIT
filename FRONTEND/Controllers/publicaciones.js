@@ -12,6 +12,10 @@ let categories_list = [];
 let publications_page = 1;
 let current_publication;
 let editing_publication_id;
+let selected_images = [],
+    images_changed = false,
+    images_loading = false,
+    images_batch = 0;
 let request_modal,
     report_modal,
     delete_publication_modal;
@@ -363,9 +367,93 @@ function fillDetail(publication){
 
 // ---------- PUBLICAR Y EDITAR ----------
 
+// Pinta chiquitas las fotos que se van a guardar
+function showImagesPreview(){
+    let preview = document.getElementById('publicationImagesPreview');
+
+    preview.innerHTML = '';
+    for (let i = 0; i < selected_images.length; i++) {
+        let thumb = newElement('img', 'rounded');
+        thumb.src = selected_images[i];
+        thumb.alt = 'Foto ' + (i + 1);
+        thumb.style.width = '70px';
+        thumb.style.height = '70px';
+        thumb.style.objectFit = 'cover';
+        preview.append(thumb);
+    }
+}
+
+// Regresa a las fotos que ya tenía la publicación (o a ninguna si es nueva)
+function resetImages(){
+    document.getElementById('publicationImages').value = '';
+    selected_images = [];
+    images_changed = false;
+    images_loading = false;
+    images_batch++;
+    if (editing_publication_id != undefined) {
+        selected_images = current_publication.images;
+    }
+    showImagesPreview();
+}
+
+// Cuando eligen fotos se leen con FileReader y se guardan como texto base64 para mandarlas en el JSON
+function readImages(){
+    let files = document.getElementById('publicationImages').files;
+    let error_box = document.getElementById('publicationError');
+
+    hideMessage(error_box);
+    // Si abren el selector y le dan Cancelar no llega ningún archivo: se quedan las fotos que había
+    if (files.length == 0) {
+        resetImages();
+        return;
+    }
+    if (files.length > 3) {
+        showMessage(error_box, 'Solo puedes subir hasta 3 fotos');
+        resetImages();
+        return;
+    }
+    for (let i = 0; i < files.length; i++) {
+        if (!files[i].type.includes('image/')) {
+            showMessage(error_box, 'Solo se pueden subir imágenes');
+            resetImages();
+            return;
+        }
+        if (files[i].size > 2 * 1024 * 1024) {
+            showMessage(error_box, 'Cada foto puede pesar máximo 2MB');
+            resetImages();
+            return;
+        }
+    }
+
+    // Cada foto se guarda en su lugar (i) para que no cambie el orden, y hasta que se leen todas se cambian las fotos
+    let new_images = [];
+    let read_count = 0;
+    // Si eligen otras fotos antes de que acaben de leerse estas, las de esta tanda ya no cuentan
+    images_batch++;
+    let batch = images_batch;
+
+    images_loading = true;
+    for (let i = 0; i < files.length; i++) {
+        let reader = new FileReader();
+        reader.onload = function(){
+            if (batch != images_batch) return;
+            new_images[i] = reader.result;
+            read_count++;
+            if (read_count == files.length) {
+                selected_images = new_images;
+                images_changed = true;
+                images_loading = false;
+                showImagesPreview();
+            }
+        };
+        reader.readAsDataURL(files[i]);
+    }
+}
+
 function newPublicationForm(){
     editing_publication_id = undefined;
     document.getElementById('publicationForm').reset();
+    resetImages();
     document.getElementById('publicarTitle').innerText = 'Publicar un objeto';
     document.getElementById('publishButton').innerText = 'Publicar';
     hideMessage(document.getElementById('publicationError'));
@@ -382,9 +470,7 @@ function editPublication(){
     document.getElementById('publicationCategory').value = publication.category;
     document.getElementById('publicationLocation').value = publication.location;
     document.getElementById('publicationDate').value = publication.date.split('T')[0];
-    for (let i = 0; i < publication.images.length; i++) {
-        document.getElementById('publicationImage' + (i + 1)).value = publication.images[i];
-    }
+    resetImages();
     document.getElementById('publicarTitle').innerText = 'Editar publicación';
     document.getElementById('publishButton').innerText = 'Guardar cambios';
     showView('publicar');
@@ -402,16 +488,17 @@ function savePublication(){
             description: document.getElementById('publicationDescription').value.trim(),
             category: document.getElementById('publicationCategory').value,
             location: document.getElementById('publicationLocation').value.trim(),
-            date: document.getElementById('publicationDate').value,
-            images: []
+            date: document.getElementById('publicationDate').value
         };
 
-    // Las fotos van como enlaces, máximo tres
-    for (let i = 1; i <= 3; i++) {
-        let image = document.getElementById('publicationImage' + i).value.trim();
-        if (image != '') {
-            publication.images.push(image);
-        }
+    if (images_loading) {
+        showMessage(error_box, 'Espera a que terminen de cargar las fotos');
+        return;
+    }
+
+    // Al editar, las fotos solo se mandan si eligieron otras; si no, se quedan las que ya tenía
+    if (editing_publication_id == undefined || images_changed) {
+        publication.images = selected_images;
     }
 
     if (editing_publication_id != undefined) {
@@ -559,6 +646,7 @@ if (sessionStorage.token) {
         loadPublications(1);
     });
     document.getElementById('publicationForm').addEventListener('submit', savePublication);
+    document.getElementById('publicationImages').addEventListener('change', readImages);
     document.getElementById('requestForm').addEventListener('submit', sendRequest);
     document.getElementById('reportForm').addEventListener('submit', sendReport);
     document.getElementById('openReportModal').addEventListener('click', () => {

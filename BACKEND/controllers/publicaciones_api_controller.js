@@ -4,6 +4,23 @@ const Request = require('../models/request');
 const Report = require('../models/report');
 const paginate = require('../utils/paginate');
 
+// Las fotos se guardan en Mongo como texto base64 ("data:image/png;base64,..."), no como enlaces.
+// Cada una puede pesar hasta 2MB (en base64 crece como un tercio, por eso el tope de 3 millones de caracteres)
+function validImages(images) {
+    if (images == null || typeof images != 'object' || typeof images.length != 'number') {
+        return false;
+    }
+    for (let i = 0; i < images.length; i++) {
+        if (typeof images[i] != 'string' || images[i].slice(0, 11) != 'data:image/') {
+            return false;
+        }
+        if (images[i].length > 3000000) {
+            return false;
+        }
+    }
+    return true;
+}
+
 async function categoryExists(id) {
     try {
         let category = await Category.findById(id);
@@ -29,11 +46,12 @@ exports.getPublicaciones = async (req, res) => {
         filters.status = req.query.status;
     }
     try {
-        let docs = await Publication.find(filters);
+        // En la lista solo se trae la primera foto (la de la tarjeta); las tres se mandan en el detalle
+        let docs = await Publication.find(filters, { images: { $slice: 1 } });
         // La búsqueda por texto no distingue mayúsculas: "aud" encuentra "Audífonos"
         if (req.query.search) {
             let search = req.query.search.toLowerCase();
-            docs = docs.filter(doc => doc.title.toLowerCase().includes(search));
+            docs = docs.filter(doc => doc.title.toLowerCase().includes(search) || doc.description.toLowerCase().includes(search));
         }
         if (req.query.location) {
             let location = req.query.location.toLowerCase();
@@ -91,6 +109,10 @@ exports.createPublicacion = async (req, res) => {
     }
     if (images == undefined) {
         images = [];
+    }
+    if (!validImages(images)) {
+        res.status(400).send('Las fotos deben ser archivos de imagen de máximo 2MB');
+        return;
     }
     if (images.length > 3) {
         res.status(400).send('Una publicación puede tener máximo 3 imágenes');
@@ -187,6 +209,10 @@ exports.updatePublicacion = async (req, res) => {
             flag_updated = true;
         }
         if (req.body.images != undefined) {
+            if (!validImages(req.body.images)) {
+                res.status(400).send('Las fotos deben ser archivos de imagen de máximo 2MB');
+                return;
+            }
             if (req.body.images.length > 3) {
                 res.status(400).send('Una publicación puede tener máximo 3 imágenes');
                 return;

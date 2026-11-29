@@ -183,6 +183,11 @@ exports.updateUser = async (req, res) => {
         flag_updated = true;
     }
     if (req.body.avatar != undefined) {
+        // Igual que las fotos de las publicaciones: archivo de imagen en base64, máximo 2MB
+        if (typeof req.body.avatar != 'string' || req.body.avatar.slice(0, 11) != 'data:image/' || req.body.avatar.length > 3000000) {
+            res.status(400).send('La foto de perfil debe ser un archivo de imagen de máximo 2MB');
+            return;
+        }
         object_to_update.avatar = req.body.avatar;
         flag_updated = true;
     }
@@ -251,7 +256,7 @@ exports.deleteUser = async (req, res) => {
             }
         }
         let id = user._id.toString();
-        let publications = await Publication.find({ owner: id });
+        let publications = await Publication.find({ owner: id }, { images: 0 });
         for (let i = 0; i < publications.length; i++) {
             await Request.deleteMany({ publication: publications[i]._id.toString() });
             await Report.deleteMany({ publication: publications[i]._id.toString() });

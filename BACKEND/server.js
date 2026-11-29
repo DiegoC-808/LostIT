@@ -12,7 +12,8 @@ const port = 3000;
 app.use(cors({
     methods: ['GET', 'POST', 'DELETE', 'UPDATE', 'PUT', 'PATCH']
 }));
-app.use(express.json());
+// Las fotos llegan como texto (base64) dentro del JSON, por eso el límite es más grande que el de 100kb que trae express
+app.use(express.json({ limit: '10mb' }));
 app.use(express.static('../FRONTEND'));
 app.use(router);
 
