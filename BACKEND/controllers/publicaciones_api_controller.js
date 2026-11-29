@@ -33,7 +33,7 @@ exports.getPublicaciones = async (req, res) => {
         // La búsqueda por texto no distingue mayúsculas: "aud" encuentra "Audífonos"
         if (req.query.search) {
             let search = req.query.search.toLowerCase();
-            docs = docs.filter(doc => doc.title.toLowerCase().includes(search));
+            docs = docs.filter(doc => doc.title.toLowerCase().includes(search) || doc.description.toLowerCase().includes(search));
         }
         if (req.query.location) {
             let location = req.query.location.toLowerCase();

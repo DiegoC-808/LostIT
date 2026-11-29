@@ -41,7 +41,8 @@ Todas las rutas empiezan con `/api`. Menos el login y el registro, todas piden e
 | GET | /categorias | Lista de categorias | Usuarios |
 | POST, PUT, DELETE | /categorias/:id | Administra categorias (no se borra una que se usa) | Admin |
 | POST | /reportes | Reporta una publicacion | Usuarios |
-| GET, PUT, DELETE | /reportes/:id | Revisa los reportes | Admin |
+| GET | /reportes | Lista de reportes | Admin |
+| PUT, DELETE | /reportes/:id | Marca como revisado o borra un reporte | Admin |
 | GET | /admin/dashboard | Totales para el panel | Admin |
 | POST, PUT, DELETE | /admin/create-user, /admin/update-user/:id, /admin/delete-user/:id | Administra usuarios | Admin |
 
