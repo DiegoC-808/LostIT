@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 
 /* 1. Variables de diseño */
 
@@ -351,5 +353,429 @@ a:hover {
 
     .table {
         font-size: 0.85rem;
+    }
+}
+
+/* =========================================================
+   16. Diseño renovado (29-nov): mismo azul del login, más aire
+   y tarjetas más limpias. Solo estilos; la lógica no cambia.
+   ========================================================= */
+
+
+body {
+    background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(36, 59, 83, 0.06), transparent 60%),
+        var(--background);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Barra de arriba: azul marino, el mismo del login, con el logo del ITESO */
+.navbar.bg-primary {
+    background: linear-gradient(90deg, #0B2239, var(--primary)) !important;
+    box-shadow: 0 6px 24px rgba(11, 34, 57, 0.18);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.brand-logo {
+    height: 44px;
+    margin: -4px 4px -4px 0;
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 3px 8px;
+}
+
+.navbar-brand span {
+    letter-spacing: -0.02em;
+}
+
+.brand-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.navbar.bg-primary .nav-link {
+    border-radius: 999px;
+    padding: 7px 14px !important;
+    font-size: 0.93rem;
+}
+
+.navbar.bg-primary .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar.bg-primary .nav-link.active {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.user-chip {
+    color: #FFFFFF !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.navbar .btn-outline-light {
+    border-radius: 999px;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Títulos de cada página */
+main h1.h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+main h2.h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+/* Portada del inicio */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary) 0%, #1F3A5A 60%, #2C5282 100%);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 44px 44px 92px;
+}
+
+.page-hero::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 48px solid rgba(255, 255, 255, 0.06);
+}
+
+.page-hero h1 {
+    color: #FFFFFF;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 8px 0 6px;
+}
+
+.page-hero p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.hero-kicker {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+/* El buscador se monta sobre la portada */
+.search-card {
+    position: relative;
+    z-index: 1;
+    margin: -60px 24px 0;
+    border-radius: 18px !important;
+    box-shadow: 0 18px 40px rgba(16, 42, 67, 0.14) !important;
+}
+
+#inicioSection > .d-flex {
+    margin-top: 2.25rem;
+}
+
+/* Tarjetas en general */
+.card {
+    border-radius: 18px;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 1px 2px rgba(16, 42, 67, 0.04), 0 8px 24px rgba(16, 42, 67, 0.06) !important;
+}
+
+/* Tarjetas de publicaciones */
+#publicationsContainer .card,
+#myPublicationsContainer .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#publicationsContainer .card:hover,
+#myPublicationsContainer .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(16, 42, 67, 0.14) !important;
+}
+
+#publicationsContainer .card-img-top,
+#myPublicationsContainer .card-img-top {
+    border-radius: 0;
+}
+
+#publicationsContainer .card-body,
+#myPublicationsContainer .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 20px;
+}
+
+#publicationsContainer .card-title,
+#myPublicationsContainer .card-title {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+#publicationsContainer .card-text,
+#myPublicationsContainer .card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.92rem;
+}
+
+#publicationsContainer .card-body > p.small,
+#myPublicationsContainer .card-body > p.small {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+#publicationsContainer .card-body .btn,
+#myPublicationsContainer .card-body .btn {
+    margin-top: auto;
+    background: #EEF2F7;
+    border: 0;
+    color: var(--primary);
+}
+
+#publicationsContainer .card-body .btn:hover,
+#myPublicationsContainer .card-body .btn:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Etiquetas: suaves en vez de colores fuertes */
+.badge {
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    align-self: flex-start;
+}
+
+.badge.bg-success { background-color: #DCFCE7 !important; color: #166534 !important; }
+.badge.bg-danger { background-color: #FEE2E2 !important; color: #991B1B !important; }
+.badge.bg-warning { background-color: #FEF3C7 !important; color: #92400E !important; }
+.badge.bg-secondary { background-color: #E2E8F0 !important; color: #334155 !important; }
+.badge.bg-primary { background-color: #DBEAFE !important; color: #1E3A8A !important; }
+
+/* Botones */
+.btn {
+    border-radius: 10px;
+}
+
+.btn-primary {
+    box-shadow: 0 4px 12px rgba(16, 42, 67, 0.18);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* Formularios */
+.form-control,
+.form-select {
+    background-color: #F8FAFC;
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #FFFFFF;
+}
+
+/* Paginación */
+.pagination {
+    gap: 6px;
+}
+
+.page-link {
+    border-radius: 10px !important;
+    border: 1px solid var(--border);
+    color: var(--primary);
+    min-width: 40px;
+    text-align: center;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Detalle de una publicación */
+#detalleSection .card img#detailImage {
+    border-radius: 18px 0 0 0 !important;
+}
+
+#detalleSection .card-body p strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Ventanas (modales) */
+.modal-content {
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(16, 42, 67, 0.25);
+}
+
+.modal-header,
+.modal-footer {
+    border: 0;
+}
+
+/* Tablas del panel de administración */
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.table td {
+    border-color: #EEF2F7;
+}
+
+/* Números del resumen del admin */
+.display-6 {
+    color: var(--primary);
+    font-weight: 800 !important;
+}
+
+/* Avisos */
+.alert-info {
+    background: #EEF4FB;
+    border: 1px dashed #B6C8DD;
+    color: var(--secondary);
+    text-align: center;
+    border-radius: 14px;
+}
+
+/* Cargando: anillo de Lottie con el logo del ITESO al centro */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(244, 247, 250, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+.loading-box {
+    position: relative;
+    width: 140px;
+    height: 140px;
+}
+
+.loading-box lottie-player {
+    width: 140px;
+    height: 140px;
+}
+
+.loading-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    transform: translate(-50%, -50%);
+}
+
+.loading-text {
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 30px 22px 84px;
+        border-radius: 18px;
+    }
+
+    .page-hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .search-card {
+        margin: -60px 10px 0;
+    }
+}
+
+/* Detalle: la columna de la foto llena su alto */
+#detalleSection .col-md-5 {
+    background: #EEF2F7;
+}
+
+#detalleSection #detailImage {
+    height: 340px !important;
+}
+
+/* Pestañas (Enviadas / Recibidas): botones redondos */
+.nav-tabs {
+    border: 0;
+    gap: 6px;
+    background: #E9EEF4;
+    padding: 5px;
+    border-radius: 999px;
+    display: inline-flex;
+}
+
+.nav-tabs .nav-link {
+    border: 0 !important;
+    border-radius: 999px !important;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 7px 18px;
+}
+
+.nav-tabs .nav-link.active {
+    background: #FFFFFF;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.12);
+}
+
+/* La barra no se parte en dos renglones en pantallas medianas */
+.navbar.bg-primary .nav-link,
+.user-chip,
+.navbar .btn-outline-light {
+    white-space: nowrap;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .navbar.bg-primary .nav-link {
+        padding: 6px 9px !important;
+        font-size: 0.84rem;
+        margin: 0 1px;
+    }
+
+    .user-chip {
+        font-size: 0.8rem;
+        padding: 5px 10px;
     }
 }
