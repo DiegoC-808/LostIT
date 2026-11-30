@@ -135,6 +135,8 @@ function loadPublications(page){
     if (category != '') filters += '&category=' + category;
     if (location != '') filters += '&location=' + location;
     filters += '&sort=' + document.getElementById('sortDate').value;
+    // En el inicio solo salen las activas, también para el admin: las ocultas se moderan en su panel
+    filters += '&status=activa';
 
     callServer('/api/publicaciones?' + filters, {
         headers: authHeaders()
@@ -147,8 +149,7 @@ function loadPublications(page){
             loadPublications(result.page - 1);
             return;
         }
-        // El admin también ve las ocultas y las resueltas, así que a él se le muestra el estado
-        fillCards('publicationsContainer', 'publicationsEmpty', result.data, getUser().role == 'admin');
+        fillCards('publicationsContainer', 'publicationsEmpty', result.data, false);
         showPagination(document.getElementById('publicationsPagination'), result, loadPublications);
     })
     .catch(err => {

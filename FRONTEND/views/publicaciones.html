@@ -13,7 +13,7 @@
     <!-- BARRA DE NAVEGACIÓN -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="publicaciones.html">LostIT</a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="publicaciones.html"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Logo-ITESO-Vertical-SinFondo-png.png" alt="ITESO" class="brand-logo"><span>LostIT</span></a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#mainNavbar" aria-controls="mainNavbar"
@@ -54,7 +54,7 @@
                         </a>
                     </li>
                     <li class="nav-item ms-lg-2">
-                        <span class="navbar-text text-white" id="userNameNav"></span>
+                        <span class="navbar-text user-chip" id="userNameNav"></span>
                     </li>
                     <li class="nav-item ms-lg-2">
                         <a class="btn btn-outline-light btn-sm" href="login.html" id="logoutButton">
@@ -70,13 +70,14 @@
 
         <!-- VISTA: INICIO -->
         <section id="inicioSection" data-section="inicio">
-            <div class="mb-4">
-                <h1 class="h2 fw-bold">Encuentra lo que buscas</h1>
-                <p class="text-muted">Consulta los objetos perdidos y encontrados en ITESO.</p>
+            <div class="page-hero">
+                <span class="hero-kicker">Objetos perdidos ITESO</span>
+                <h1 class="fw-bold">Encuentra lo que buscas</h1>
+                <p>Consulta los objetos perdidos y encontrados en ITESO.</p>
             </div>
 
             <!-- BUSCADOR Y FILTROS -->
-            <div class="card border-0 shadow-sm mb-4">
+            <div class="card border-0 shadow-sm mb-4 search-card">
                 <div class="card-body">
                     <form id="searchForm">
                         <div class="row g-3">
@@ -421,10 +422,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- CARGANDO: animación de Lottie mientras se llama al servidor (env.js la enseña y la quita) -->
-    <div id="loadingOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-         background-color: rgba(255, 255, 255, 0.7); z-index: 2000; align-items: center; justify-content: center;">
-        <lottie-player id="loading" src="https://lottie.host/55e35e3e-5400-4e7e-b599-9326b3637a37/ntcX2poqtH.json"
-            background="transparent" speed="1" style="width: 200px; height: 200px;" loop autoplay></lottie-player>
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-box">
+            <lottie-player id="loading" src="../assets/cargando-iteso.json"
+                background="transparent" speed="1" loop autoplay></lottie-player>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Logo-ITESO-Vertical-SinFondo-png.png" alt="ITESO" class="loading-logo">
+        </div>
+        <p class="loading-text">Cargando…</p>
     </div>
 
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
